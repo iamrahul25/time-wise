@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +42,7 @@ import com.nightwise.timewise.bedtime.BedtimeScheduler
 import com.nightwise.timewise.challenge.ChallengeScheduler
 import com.nightwise.timewise.data.FocusRepository
 import com.nightwise.timewise.data.FocusSettings
+import com.nightwise.timewise.data.ThemeMode
 import com.nightwise.timewise.data.badges.BadgeRepository
 import com.nightwise.timewise.data.challenge.ChallengeRepository
 import com.nightwise.timewise.data.journey.JourneyLogic
@@ -127,7 +129,9 @@ class MainActivity : ComponentActivity() {
         )
 
         setContent {
-            TimeWiseTheme {
+            val settings by repository.settings.collectAsState()
+            val darkTheme = settings.themeMode.isDark(isSystemInDarkTheme())
+            TimeWiseTheme(darkTheme = darkTheme, absoluteDark = settings.themeMode == ThemeMode.ABSOLUTE_DARK) {
                 TimeWiseApp(
                     repository = repository,
                     permissions = permissionStatus,
@@ -405,7 +409,8 @@ private fun TimeWiseApp(
                                 onOpenPermissions = { navigate(Route.Permissions) },
                                 onOpenBedtime = { tab = Tab.Bedtime },
                                 onOpenBatterySettings = { PermissionUtils.openAppDetails(context) },
-                                onOpenFeatures = { navigate(Route.Features) }
+                                onOpenFeatures = { navigate(Route.Features) },
+                                onThemeModeChange = { mode -> repository.updateSettings { it.copy(themeMode = mode) } }
                             )
                         }
                     }

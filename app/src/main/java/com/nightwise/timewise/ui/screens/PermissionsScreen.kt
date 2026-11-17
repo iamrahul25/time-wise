@@ -1,5 +1,6 @@
 package com.nightwise.timewise.ui.screens
 
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -196,6 +197,7 @@ private fun UsageAccessTip() {
     ) {
         Image(
             painter = painterResource(R.drawable.ic_bulb),
+            colorFilter = ColorFilter.tint(Forest),
             contentDescription = null,
             modifier = Modifier.size(22.dp)
         )

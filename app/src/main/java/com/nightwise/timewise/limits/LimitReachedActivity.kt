@@ -23,6 +23,8 @@ import com.nightwise.timewise.data.limits.LimitLogic
 import com.nightwise.timewise.ui.screens.FlowPurpose
 import com.nightwise.timewise.ui.screens.LimitReachedScreen
 import com.nightwise.timewise.ui.theme.TimeWiseTheme
+import com.nightwise.timewise.data.ThemeMode
+import androidx.compose.foundation.isSystemInDarkTheme
 
 /** Covers an app whose limit ran out. Extra time is earned by going through every friction step. */
 class LimitReachedActivity : ComponentActivity() {
@@ -48,7 +50,11 @@ class LimitReachedActivity : ComponentActivity() {
         val limits = AppLimitRepository.get(this)
         val friction = FrictionRepository.get(this)
         setContent {
-            TimeWiseTheme {
+            val settings by FocusRepository.get(this).settings.collectAsState()
+            TimeWiseTheme(
+                darkTheme = settings.themeMode.isDark(isSystemInDarkTheme()),
+                absoluteDark = settings.themeMode == ThemeMode.ABSOLUTE_DARK
+            ) {
                 val limitsState by limits.state.collectAsState()
                 val content by friction.content.collectAsState()
                 val today = FocusRepository.currentEpochDay()

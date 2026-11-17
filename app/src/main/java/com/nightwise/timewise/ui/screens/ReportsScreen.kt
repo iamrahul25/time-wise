@@ -1,5 +1,7 @@
 package com.nightwise.timewise.ui.screens
 
+import androidx.compose.ui.graphics.ColorFilter
+import com.nightwise.timewise.ui.theme.PaletteMode
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,6 +52,7 @@ import com.nightwise.timewise.data.usage.DayUsage
 import com.nightwise.timewise.ui.components.Trend
 import com.nightwise.timewise.ui.theme.CardBorder
 import com.nightwise.timewise.ui.theme.Forest
+import com.nightwise.timewise.ui.theme.ForestText
 import androidx.compose.ui.graphics.Color
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -72,7 +75,6 @@ import com.nightwise.timewise.ui.formatDuration
 import com.nightwise.timewise.ui.relativeDayLabel
 import com.nightwise.timewise.ui.theme.CardWhite
 import com.nightwise.timewise.ui.theme.Cream
-import com.nightwise.timewise.ui.theme.ForestDeep
 import com.nightwise.timewise.ui.theme.Ink
 import com.nightwise.timewise.ui.theme.Mist
 import com.nightwise.timewise.ui.theme.NeutralChip
@@ -345,12 +347,12 @@ private fun ReportCard(report: PeriodReport) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Image(painter = painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(28.dp))
+                Image(painter = painterResource(R.drawable.ic_logo), colorFilter = if (PaletteMode.isDark) ColorFilter.tint(Forest) else null, contentDescription = null, modifier = Modifier.size(28.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(text = report.period.title, color = Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Text(text = dateRangeLabel(report.firstDay, report.lastDay), color = Slate, fontSize = 12.sp)
                 }
-                Text(text = "TimeWise", color = ForestDeep, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(text = "TimeWise", color = ForestText, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
 
             if (!report.hasData) {

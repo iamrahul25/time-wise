@@ -1,5 +1,6 @@
 package com.nightwise.timewise.ui.screens
 
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -203,6 +204,7 @@ private fun AppInsightsEntry(usage: UsageSnapshot, onClick: () -> Unit) {
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = "Open app insights",
             modifier = Modifier.size(18.dp)
         )
@@ -248,6 +250,7 @@ private fun ReportsEntry(onClick: () -> Unit) {
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = "Open reports",
             modifier = Modifier.size(18.dp)
         )

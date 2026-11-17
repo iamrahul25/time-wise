@@ -1,5 +1,8 @@
 package com.nightwise.timewise.ui.screens
 
+import androidx.compose.ui.graphics.ColorFilter
+import com.nightwise.timewise.ui.theme.Forest
+import com.nightwise.timewise.ui.theme.PaletteMode
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nightwise.timewise.R
 import com.nightwise.timewise.ui.components.PrimaryButton
-import com.nightwise.timewise.ui.theme.ForestDeep
+import com.nightwise.timewise.ui.theme.ForestText
 import com.nightwise.timewise.ui.theme.Ink
 import com.nightwise.timewise.ui.theme.Slate
 
@@ -42,10 +45,11 @@ fun SplashScreen(onGetStarted: () -> Unit) {
         ) {
             Image(
                 painter = painterResource(R.drawable.ic_logo),
+                colorFilter = if (PaletteMode.isDark) ColorFilter.tint(Forest) else null,
                 contentDescription = null,
                 modifier = Modifier.size(52.dp)
             )
-            Text(text = "TimeWise", color = ForestDeep, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+            Text(text = "TimeWise", color = ForestText, fontSize = 30.sp, fontWeight = FontWeight.Bold)
             Text(
                 text = "Know where your time goes.\nSpend it better.",
                 color = Ink,

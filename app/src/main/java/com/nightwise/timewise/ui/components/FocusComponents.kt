@@ -1,5 +1,6 @@
 package com.nightwise.timewise.ui.components
 
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -109,7 +110,7 @@ fun FocusToggle(
                 .offset(x = knobOffset, y = 2.dp)
                 .size(20.dp)
                 .shadow(2.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.15f), spotColor = Color.Black.copy(alpha = 0.15f))
-                .background(Color.White, CircleShape)
+                .background(CardWhite, CircleShape)
         )
     }
 }
@@ -130,6 +131,7 @@ fun ScreenHeader(
         if (onBack != null) {
             Image(
                 painter = painterResource(R.drawable.ic_back),
+                colorFilter = ColorFilter.tint(Ink),
                 contentDescription = "Back",
                 modifier = Modifier
                     .size(22.dp)

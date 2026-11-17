@@ -1,5 +1,6 @@
 package com.nightwise.timewise.ui.screens
 
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -72,6 +73,8 @@ import com.nightwise.timewise.ui.formatCountdown
 import com.nightwise.timewise.ui.formatDuration
 import com.nightwise.timewise.ui.relativeDayLabel
 import com.nightwise.timewise.ui.theme.Forest
+import com.nightwise.timewise.ui.theme.CardWhite
+import com.nightwise.timewise.ui.theme.isDarkPalette
 import com.nightwise.timewise.ui.theme.ForestDeep
 import com.nightwise.timewise.ui.theme.Ink
 import com.nightwise.timewise.ui.theme.Mint
@@ -204,7 +207,8 @@ private fun FocusTeaser(activeChallenge: ActiveChallenge?, onClick: () -> Unit) 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .focusCard(background = Mint, bordered = false, onClick = onClick)
+            // Dark mode: a neutral card so it doesn't blend into the green hero card above.
+            .focusCard(background = if (isDarkPalette) CardWhite else Mint, bordered = isDarkPalette, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -231,6 +235,7 @@ private fun FocusTeaser(activeChallenge: ActiveChallenge?, onClick: () -> Unit) 
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = "Open focus",
             modifier = Modifier.size(18.dp)
         )
@@ -550,7 +555,8 @@ private fun TimeTravelPill(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(Mint)
+            // On the dark hero card a translucent white chip stands out; Mint would vanish into it.
+            .background(if (isDarkPalette) Color.White.copy(alpha = 0.16f) else Mint)
             .padding(horizontal = 4.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -563,12 +569,12 @@ private fun TimeTravelPill(
             Icon(
                 imageVector = Icons.Rounded.CalendarToday,
                 contentDescription = null,
-                tint = Forest,
+                tint = pillContent,
                 modifier = Modifier.size(12.dp)
             )
             Text(
                 text = day?.let { relativeDayLabel(it.epochDay) } ?: "—",
-                color = Forest,
+                color = pillContent,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
@@ -584,20 +590,23 @@ private fun PillArrow(forward: Boolean, enabled: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .size(22.dp)
             .clip(CircleShape)
-            .alpha(if (enabled) 1f else 0.3f)
+            .alpha(if (enabled) 1f else if (isDarkPalette) 0.35f else 0.3f)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
             contentDescription = if (forward) "Next day" else "Previous day",
-            colorFilter = ColorFilter.tint(Forest),
+            colorFilter = ColorFilter.tint(pillContent),
             modifier = Modifier
                 .size(14.dp)
                 .rotate(if (forward) 0f else 180f)
         )
     }
 }
+
+/** Date pill text and icons: bright mint on the dark hero card, brand green in light mode. */
+private val pillContent: Color get() = if (isDarkPalette) Color(0xFFB8F0D2) else Forest
 
 private fun greetingForNow(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
     in 5..11 -> "Good Morning"

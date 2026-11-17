@@ -23,7 +23,9 @@ data class FocusSettings(
     val floatingTimerEnabled: Boolean = true,
     /** Bedtime focus: the [bedtimeFocusApps] are blocked from bedtime until wake-up. */
     val bedtimeFocusEnabled: Boolean = false,
-    val bedtimeFocusApps: Set<String> = emptySet()
+    val bedtimeFocusApps: Set<String> = emptySet(),
+    /** Light, dark, or follow the phone's setting. */
+    val themeMode: ThemeMode = ThemeMode.SYSTEM
 ) {
     /** Planned sleep length, handling schedules that cross midnight. */
     val sleepGoalMinutes: Int get() = Math.floorMod(wakeMinutes - bedtimeMinutes, 24 * 60)
@@ -43,6 +45,21 @@ data class FocusSettings(
         } else {
             minute >= bedtimeMinutes || minute < wakeMinutes
         }
+    }
+}
+
+enum class ThemeMode(val label: String) {
+    LIGHT("Light"),
+    DARK("Dark"),
+    /** Pure black surfaces: darkest look, and saves battery on OLED screens. */
+    ABSOLUTE_DARK("Absolute"),
+    SYSTEM("System");
+
+    /** Whether this mode shows the dark palette, given whether the phone is in dark mode. */
+    fun isDark(systemDark: Boolean): Boolean = when (this) {
+        LIGHT -> false
+        DARK, ABSOLUTE_DARK -> true
+        SYSTEM -> systemDark
     }
 }
 
@@ -80,6 +97,7 @@ class FocusRepository private constructor(context: Context) {
             putBoolean(KEY_FLOATING_TIMER, updated.floatingTimerEnabled)
             putBoolean(KEY_BEDTIME_FOCUS, updated.bedtimeFocusEnabled)
             putStringSet(KEY_BEDTIME_FOCUS_APPS, updated.bedtimeFocusApps)
+            putString(KEY_THEME_MODE, updated.themeMode.name)
         }
         _settings.value = updated
     }
@@ -163,7 +181,10 @@ class FocusRepository private constructor(context: Context) {
             reminderLeadMinutes = prefs.getInt(KEY_REMINDER_LEAD, defaults.reminderLeadMinutes),
             floatingTimerEnabled = prefs.getBoolean(KEY_FLOATING_TIMER, defaults.floatingTimerEnabled),
             bedtimeFocusEnabled = prefs.getBoolean(KEY_BEDTIME_FOCUS, defaults.bedtimeFocusEnabled),
-            bedtimeFocusApps = prefs.getStringSet(KEY_BEDTIME_FOCUS_APPS, emptySet()).orEmpty().toSet()
+            bedtimeFocusApps = prefs.getStringSet(KEY_BEDTIME_FOCUS_APPS, emptySet()).orEmpty().toSet(),
+            themeMode = prefs.getString(KEY_THEME_MODE, null)
+                ?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } }
+                ?: defaults.themeMode
         )
     }
 
@@ -187,6 +208,7 @@ class FocusRepository private constructor(context: Context) {
         private const val KEY_LAST_BACKGROUND_SAVE = "last_background_save"
         private const val KEY_BEDTIME_FOCUS = "bedtime_focus_enabled"
         private const val KEY_BEDTIME_FOCUS_APPS = "bedtime_focus_apps"
+        private const val KEY_THEME_MODE = "theme_mode"
         private const val GRANT_PREFIX = "bedtime_grant_"
 
         @Volatile

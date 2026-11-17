@@ -1,5 +1,6 @@
 package com.nightwise.timewise.ui.components
 
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -81,6 +82,10 @@ import com.nightwise.timewise.data.badges.BadgeRecord
 import com.nightwise.timewise.data.badges.BadgeTier
 import com.nightwise.timewise.data.badges.UsageBadge
 import com.nightwise.timewise.ui.theme.CardWhite
+import com.nightwise.timewise.ui.theme.darkLabel
+import com.nightwise.timewise.ui.theme.darkWash
+import com.nightwise.timewise.ui.theme.isDarkPalette
+import androidx.compose.ui.graphics.luminance
 import com.nightwise.timewise.ui.theme.Forest
 import com.nightwise.timewise.ui.theme.Ink
 import com.nightwise.timewise.ui.theme.Mint
@@ -91,7 +96,16 @@ import com.nightwise.timewise.ui.theme.Slate
 /** Medal colors: [light] and [dark] make the gradient, [tint] backs chips and section headers. */
 data class TierStyle(val light: Color, val dark: Color, val tint: Color, val text: Color)
 
-fun tierStyle(tier: BadgeTier): TierStyle = when (tier) {
+fun tierStyle(tier: BadgeTier): TierStyle = lightTierStyle(tier).let { if (isDarkPalette) it.forDark() else it }
+
+/** Dark mode: a deep wash of the medal colour behind cards and chips, and lifted labels. */
+private fun TierStyle.forDark(): TierStyle {
+    // Extreme is dark already, so lift it before using it as the accent.
+    val accent = if (light.luminance() > 0.12f) light else darkLabel(light, 0.3f)
+    return copy(tint = darkWash(accent), text = darkLabel(accent, 0.15f))
+}
+
+private fun lightTierStyle(tier: BadgeTier): TierStyle = when (tier) {
     BadgeTier.BRONZE -> TierStyle(Color(0xFFF0B27A), Color(0xFF9C5221), Color(0xFFFBEBDD), Color(0xFF8A4A1E))
     BadgeTier.SILVER -> TierStyle(Color(0xFFE3E8EE), Color(0xFF7D8896), Color(0xFFEFF2F5), Color(0xFF4B5563))
     BadgeTier.GOLD -> TierStyle(Color(0xFFFFDE73), Color(0xFFC98A0B), Color(0xFFFFF5D6), Color(0xFF92600A))
@@ -184,7 +198,7 @@ fun BadgeMedal(
                 )
                 .border(
                     width = size / 18,
-                    brush = if (earned) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.85f), style.light)) else SolidColor(CardWhite),
+                    brush = if (earned) Brush.linearGradient(listOf(Color.White.copy(alpha = if (isDarkPalette) 0.2f else 0.85f), style.light)) else SolidColor(CardWhite),
                     shape = CircleShape
                 ),
             contentAlignment = Alignment.Center
@@ -298,6 +312,7 @@ fun BadgesEntryCard(records: Map<UsageBadge, BadgeRecord>, onClick: () -> Unit, 
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = "Open badges",
             modifier = Modifier.size(18.dp)
         )

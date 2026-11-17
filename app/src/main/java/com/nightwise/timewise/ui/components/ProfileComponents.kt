@@ -34,6 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nightwise.timewise.data.profile.UsageProfile
 import com.nightwise.timewise.ui.theme.CardBorder
+import com.nightwise.timewise.ui.theme.darkLabel
+import com.nightwise.timewise.ui.theme.darkWash
+import com.nightwise.timewise.ui.theme.isDarkPalette
+import androidx.compose.ui.graphics.luminance
 import com.nightwise.timewise.ui.theme.CardWhite
 import com.nightwise.timewise.ui.theme.Mist
 import com.nightwise.timewise.ui.theme.NeutralChip
@@ -42,7 +46,16 @@ import com.nightwise.timewise.ui.theme.Slate
 /** [light] and [dark] make the level's gradient, [tint] backs chips, [text] is for labels on white. */
 data class ProfileStyle(val light: Color, val dark: Color, val tint: Color, val text: Color)
 
-fun profileStyle(profile: UsageProfile): ProfileStyle = when (profile) {
+fun profileStyle(profile: UsageProfile): ProfileStyle = lightProfileStyle(profile).let { if (isDarkPalette) it.forDark() else it }
+
+/** Dark mode: a deep wash of the level colour behind chips and cards, and lifted labels. */
+private fun ProfileStyle.forDark(): ProfileStyle {
+    // Zombie and Braindead are dark already, so lift them more to stay visible.
+    val lift = if (light.luminance() < 0.1f) 0.45f else 0.2f
+    return copy(tint = darkWash(light, 0.28f), text = darkLabel(light, lift))
+}
+
+private fun lightProfileStyle(profile: UsageProfile): ProfileStyle = when (profile) {
     UsageProfile.MONK -> ProfileStyle(Color(0xFF4FAF7F), Color(0xFF1F4E3A), Color(0xFFE4F2E8), Color(0xFF2F6B4F))
     UsageProfile.MINDFUL -> ProfileStyle(Color(0xFFFACC15), Color(0xFFA16207), Color(0xFFFEF9C3), Color(0xFF854D0E))
     UsageProfile.HOOKED -> ProfileStyle(Color(0xFFFB923C), Color(0xFFC2410C), Color(0xFFFFEDD5), Color(0xFFC2410C))
@@ -85,7 +98,7 @@ fun ProfileAvatar(profile: UsageProfile?, size: Dp, modifier: Modifier = Modifie
         modifier = modifier
             .size(size)
             .background(brush, CircleShape)
-            .border(size / 20, if (dimmed || style == null) CardWhite else Color.White.copy(alpha = 0.6f), CircleShape),
+            .border(size / 20, if (dimmed || style == null) CardWhite else Color.White.copy(alpha = if (isDarkPalette) 0.2f else 0.6f), CircleShape),
         contentAlignment = Alignment.Center
     ) {
         Icon(

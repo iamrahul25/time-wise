@@ -1,6 +1,13 @@
 package com.nightwise.timewise.ui.screens
 
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import com.nightwise.timewise.R
 import com.nightwise.timewise.data.FocusRepository
 import com.nightwise.timewise.data.FocusSettings
+import com.nightwise.timewise.data.ThemeMode
 import com.nightwise.timewise.data.profile.ProfileSummary
 import com.nightwise.timewise.permissions.PermissionStatus
 import com.nightwise.timewise.ui.components.IconTile
@@ -45,7 +53,9 @@ import com.nightwise.timewise.ui.components.focusCard
 import com.nightwise.timewise.ui.formatMinutesOfDay
 import com.nightwise.timewise.ui.formatTime
 import com.nightwise.timewise.ui.relativeDayLabel
+import com.nightwise.timewise.ui.theme.CardWhite
 import com.nightwise.timewise.ui.theme.Forest
+import com.nightwise.timewise.ui.theme.StepperBg
 import com.nightwise.timewise.ui.theme.Mint
 import com.nightwise.timewise.ui.theme.Amber
 import com.nightwise.timewise.ui.theme.AmberTint
@@ -68,7 +78,8 @@ fun SettingsScreen(
     onOpenPermissions: () -> Unit,
     onOpenBedtime: () -> Unit,
     onOpenBatterySettings: () -> Unit,
-    onOpenFeatures: () -> Unit
+    onOpenFeatures: () -> Unit,
+    onThemeModeChange: (ThemeMode) -> Unit
 ) {
     val context = LocalContext.current
     Column(
@@ -81,6 +92,9 @@ fun SettingsScreen(
         ScreenHeader(title = "Settings")
 
         ProfileRow(profile = profile, onClick = onOpenProfile)
+
+        SectionTitle("Appearance")
+        ThemeModePicker(selected = settings.themeMode, onSelect = onThemeModeChange)
 
         SectionTitle("General")
         SettingsRow(
@@ -161,6 +175,59 @@ fun SettingsScreen(
 }
 
 @Composable
+private fun ThemeModePicker(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusCard()
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(text = "Theme", color = Ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                text = when (selected) {
+                    ThemeMode.SYSTEM -> "Follows your phone's light or dark setting"
+                    ThemeMode.LIGHT -> "Always light"
+                    ThemeMode.DARK -> "Always dark"
+                    ThemeMode.ABSOLUTE_DARK -> "Pure black. Darkest look and saves battery on OLED screens"
+                },
+                color = Slate,
+                fontSize = 12.sp
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(StepperBg, RoundedCornerShape(14.dp))
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            ThemeMode.entries.forEach { mode ->
+                val isSelected = mode == selected
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (isSelected) CardWhite else Color.Transparent)
+                        .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(mode) }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = mode.label,
+                        color = if (isSelected) Forest else Slate,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun ProfileRow(profile: ProfileSummary?, onClick: () -> Unit) {
     Row(
         modifier = Modifier
@@ -187,6 +254,7 @@ private fun ProfileRow(profile: ProfileSummary?, onClick: () -> Unit) {
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = null,
             modifier = Modifier.size(18.dp)
         )
@@ -217,6 +285,7 @@ private fun SettingsRow(
         }
         Image(
             painter = painterResource(R.drawable.ic_chevron_right),
+            colorFilter = ColorFilter.tint(Ink),
             contentDescription = null,
             modifier = Modifier.size(18.dp)
         )
