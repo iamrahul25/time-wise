@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">TimeWise</string>
-    <string name="app_limit_service_description">Enforces the daily app limits you set in TimeWise and shows a small floating timer while a focus challenge runs. When an app\'s time is up, TimeWise closes it and shows your extra-time steps. It only sees which app is open, never what\'s on the screen or what you type.</string>
+    <string name="app_limit_service_description">Enforces the daily app limits you set in TimeWise, blocks the apps you chose during bedtime focus, and shows a small floating timer while a focus challenge runs. When an app\'s time is up, TimeWise closes it and shows your extra-time steps. It only sees which app is open, never what\'s on the screen or what you type.</string>
     <string name="widget_today">Today</string>
     <string name="widget_vs_yesterday">vs yesterday</string>
     <string name="widget_most_used">Most used</string>

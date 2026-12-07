@@ -1,0 +1,50 @@
+TimeWise shows where your screen time goes and helps you take it back, with app limits, focus challenges, bedtime focus and honest stats. Everything stays on your phone.
+
+SEE WHERE YOUR TIME GOES
+• Today's screen time compared with yesterday
+• Most used apps, ranked, with time and visits
+• Usage by category: social, video, games, browsing and more
+• Phone unlocks and an hourly timeline of your day
+• Week and month charts, plus a monthly trend
+• App insights: your top time-wasters for the week, month or all time
+
+TAKE BACK CONTROL
+• App limits: set a daily time limit for any app. When it runs out, the app closes.
+• Earn more time the hard way: type a phrase, look at the people you care about, write a dream, read the real cost of your habit.
+• Focus challenges: 1 hour, 8 hours or a full-day detox, with a live countdown and a floating timer.
+• Bedtime focus: block the apps you choose during your bedtime hours.
+• Streaks and badges for every challenge you finish.
+
+SLEEP BETTER
+• Bedtime reminder before it's time to put the phone down
+• Sleep log worked out from when you put your phone down and picked it up
+
+KNOW YOUR LEVEL
+• Monk, Mindful, Hooked, Addict or Zombie, from your 7-day average
+• How much less a day takes you to the next level, and what your habit costs a year
+• "Is TimeWise helping?": your usage now against the week before you installed
+• 15 Hall of Fame badges and 11 Hall of Shame warnings
+
+REPORTS
+• Weekly and monthly reports, shareable as an image
+• Home screen widgets for today's screen time
+
+ACCESSIBILITY SERVICE API USE
+TimeWise uses Android's AccessibilityService API. It is not an accessibility tool; it uses the API only to power these features, which you choose to turn on:
+• App limits: the service detects which app is open in the foreground, so TimeWise can count time against the daily limit you set and close that app when its limit runs out.
+• Bedtime focus: during the bedtime hours you set, the service detects when you open an app you chose to block and closes it.
+• Focus challenges: the service shows a small floating timer over other apps while a challenge is running.
+
+What the service does not do:
+• It cannot read the content of your screen, what you type or your passwords. It only receives the name of the app that comes to the front.
+• It does not collect, store or share any personal or sensitive data. This information is used on your device at that moment and never leaves your phone. TimeWise has no internet access.
+
+The service is optional and off by default. TimeWise asks for your consent with a clear disclosure before you turn it on, and you can turn it off at any time in your phone's Accessibility settings. Screen time stats, reports, badges and the bedtime reminder keep working without it.
+
+PERMISSIONS
+• Usage access (required): screen time, per-app time, unlocks and the sleep log
+• Accessibility service (optional): app limits, bedtime focus and the floating focus timer, as described above
+• Notifications (recommended): bedtime reminders and challenge results
+
+PRIVATE BY DESIGN
+No account, no ads, no tracking. All your data is worked out and kept on your device.

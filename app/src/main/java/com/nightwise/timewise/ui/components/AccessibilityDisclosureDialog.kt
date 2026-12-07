@@ -37,7 +37,8 @@ fun AccessibilityDisclosureDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
                     text = "TimeWise uses Android's Accessibility service for one purpose: to enforce the " +
-                        "daily app limits you set and to show a floating timer during focus challenges.",
+                        "daily app limits you set, to block the apps you chose during bedtime focus, and to show a " +
+                        "floating timer during focus challenges.",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.height(12.dp))
@@ -45,6 +46,7 @@ fun AccessibilityDisclosureDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
                 Text(
                     text = "• Notices which app is in front of you, so it can count time against that app's limit.\n" +
                         "• When an app's limit is reached, closes it and shows your extra-time steps.\n" +
+                        "• During your bedtime hours, closes the apps you chose to block in bedtime focus.\n" +
                         "• Draws the small floating timer while a focus challenge is running.",
                     style = MaterialTheme.typography.bodyMedium
                 )
